@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Logs - System Monitor{% endblock %}
+{% block page_title %}Logs{% endblock %}
+{% block content %}
+
+<div class="toolbar">
+  <select id="level-filter">
+    <option value="">All levels</option>
+    <option value="DEBUG">DEBUG</option>
+    <option value="INFO">INFO</option>
+    <option value="WARNING">WARNING</option>
+    <option value="ERROR">ERROR</option>
+    <option value="CRITICAL">CRITICAL</option>
+  </select>
+  <button class="btn btn-sm" id="btn-refresh">↻ Refresh</button>
+  <div class="spacer"></div>
+  <span class="last-updated" id="logs-meta">Loading…</span>
+  <a href="{{ url_for('logs.view_log_files') }}" class="btn btn-sm">View log files</a>
+</div>
+
+<div class="panel">
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Time</th>
+          <th>Level</th>
+          <th>Module</th>
+          <th>Message</th>
+        </tr>
+      </thead>
+      <tbody id="logs-body">
+        <tr><td colspan="4" class="placeholder-row">Loading…</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/logs.js') }}"></script>
+{% endblock %}

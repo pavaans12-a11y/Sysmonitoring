@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Login - System Monitor{% endblock %}
+{% block auth_content %}
+<div class="auth-wrap">
+  <div class="auth-card">
+    <div class="brand">
+      <span class="brand-icon">📊</span>
+      <div><h1>SysMonitor</h1></div>
+    </div>
+    <h2>Sign in</h2>
+    <p class="subtitle">System Monitoring and Logging System</p>
+
+    {% if error %}
+      <div class="form-error">{{ error }}</div>
+    {% endif %}
+
+    <form method="post" action="{{ url_for('auth.login') }}">
+      <div class="form-row">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" required autofocus autocomplete="username">
+      </div>
+      <div class="form-row">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required autocomplete="current-password">
+      </div>
+      <button type="submit" class="btn btn-primary">Log in</button>
+    </form>
+
+    <div class="auth-note">
+      <strong>College demo note:</strong> the first admin account is created
+      automatically. Default credentials are <code>admin / admin123</code>
+      unless <code>ADMIN_USERNAME</code> and <code>ADMIN_PASSWORD</code> are set
+      in your <code>.env</code> file. Passwords are stored as salted hashes.
+    </div>
+  </div>
+</div>
+{% endblock %}

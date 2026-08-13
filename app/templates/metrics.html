@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Metrics History - System Monitor{% endblock %}
+{% block page_title %}Metrics History{% endblock %}
+{% block content %}
+
+<div class="toolbar">
+  <select id="time-range">
+    <option value="1">Last 1 hour</option>
+    <option value="3">Last 3 hours</option>
+    <option value="6">Last 6 hours</option>
+    <option value="24">Last 24 hours</option>
+    <option value="0" selected>Latest 100 samples</option>
+  </select>
+  <button class="btn btn-sm" id="btn-refresh">↻ Refresh</button>
+  <div class="spacer"></div>
+  <span class="last-updated" id="metrics-meta">Loading…</span>
+</div>
+
+<div class="grid grid-2">
+  <div class="panel">
+    <div class="panel-head"><h3>CPU Usage (%)</h3></div>
+    <div class="chart-box"><canvas id="chart-metrics-cpu"></canvas></div>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><h3>RAM Usage (%)</h3></div>
+    <div class="chart-box"><canvas id="chart-metrics-ram"></canvas></div>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><h3>Disk Usage (%)</h3></div>
+    <div class="chart-box"><canvas id="chart-metrics-disk"></canvas></div>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><h3>Network Traffic (cumulative)</h3></div>
+    <div class="chart-box"><canvas id="chart-metrics-net"></canvas></div>
+  </div>
+</div>
+
+<div class="panel mt-16">
+  <div class="panel-head"><h3>Stored Metrics</h3></div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Timestamp</th>
+          <th>CPU %</th>
+          <th>RAM %</th>
+          <th>Disk %</th>
+          <th>Sent</th>
+          <th>Received</th>
+        </tr>
+      </thead>
+      <tbody id="metrics-body">
+        <tr><td colspan="6" class="placeholder-row">Loading…</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+<script src="{{ url_for('static', filename='js/metrics.js') }}"></script>
+{% endblock %}

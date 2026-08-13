@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Processes - System Monitor{% endblock %}
+{% block page_title %}Running Processes{% endblock %}
+{% block content %}
+
+<div class="toolbar">
+  <input type="search" id="search" placeholder="Search process name…">
+  <select id="sort-by">
+    <option value="cpu_percent">Sort by CPU</option>
+    <option value="memory_percent">Sort by Memory</option>
+    <option value="pid">Sort by PID</option>
+    <option value="name">Sort by Name</option>
+  </select>
+  <button class="btn btn-sm" id="btn-refresh">↻ Refresh</button>
+  <div class="spacer"></div>
+  <span class="last-updated" id="proc-meta">Loading…</span>
+</div>
+
+<div class="panel">
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>PID</th>
+          <th>Process Name</th>
+          <th>CPU %</th>
+          <th>Memory %</th>
+          <th>Status</th>
+          <th>User</th>
+        </tr>
+      </thead>
+      <tbody id="process-body">
+        <tr><td colspan="6" class="placeholder-row">Loading…</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/processes.js') }}"></script>
+{% endblock %}

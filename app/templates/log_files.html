@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Log Files - System Monitor{% endblock %}
+{% block page_title %}Raw Log Files{% endblock %}
+{% block content %}
+
+<div class="toolbar">
+  <span class="last-updated">Raw content of the log files written by the Python logging module.</span>
+  <div class="spacer"></div>
+  <button class="btn btn-sm" id="btn-refresh">↻ Refresh</button>
+</div>
+
+<div id="log-files"></div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+  "use strict";
+
+  async function refreshFiles() {
+    try {
+      const data = await apiFetch("/api/log-files");
+      const container = document.getElementById("log-files");
+      container.innerHTML = Object.entries(data).map(([name, lines]) => `
+        <div class="panel mb-16">
+          <div class="panel-head"><h3>${escapeHtml(name)}</h3></div>
+          <pre class="mono" style="background:#0f172a;color:#cbd5e1;padding:16px;border-radius:8px;overflow:auto;max-height:360px;">${escapeHtml(lines.join("\n") || "(empty file)")}</pre>
+        </div>`).join("");
+    } catch (err) {
+      console.error("Log files refresh failed:", err.message);
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    refreshFiles();
+    document.getElementById("btn-refresh").addEventListener("click", refreshFiles);
+  });
+</script>
+{% endblock %}

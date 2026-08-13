@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Settings - System Monitor{% endblock %}
+{% block page_title %}Monitoring Settings{% endblock %}
+{% block content %}
+
+<div class="toolbar">
+  <span class="last-updated">Changes are validated and stored in the database immediately.</span>
+  <div class="spacer"></div>
+  <span id="monitor-status" class="badge badge-green">Checking…</span>
+</div>
+
+<div id="settings-msg"></div>
+
+<div class="grid grid-2">
+  <div class="panel">
+    <div class="panel-head"><h3>Alert Thresholds (%)</h3></div>
+    <form id="thresholds-form">
+      <div class="form-row">
+        <label for="cpu_threshold">CPU Warning Threshold</label>
+        <input type="number" id="cpu_threshold" name="cpu_threshold" min="1" max="100" step="0.5" required>
+        <p class="muted" style="font-size:12px; margin-top:4px">Alert when CPU usage exceeds this value (1–100).</p>
+      </div>
+      <div class="form-row">
+        <label for="ram_threshold">RAM Warning Threshold</label>
+        <input type="number" id="ram_threshold" name="ram_threshold" min="1" max="100" step="0.5" required>
+      </div>
+      <div class="form-row">
+        <label for="disk_threshold">Disk Warning Threshold</label>
+        <input type="number" id="disk_threshold" name="disk_threshold" min="1" max="100" step="0.5" required>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Save thresholds</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head"><h3>Monitoring Settings</h3></div>
+    <form id="monitoring-form">
+      <div class="form-row">
+        <label for="monitoring_interval">Collection Interval (seconds)</label>
+        <input type="number" id="monitoring_interval" name="monitoring_interval" min="1" max="3600" step="1" required>
+        <p class="muted" style="font-size:12px; margin-top:4px">How often the monitoring service samples the system (1–3600).</p>
+      </div>
+      <div class="form-row">
+        <label for="alert_cooldown">Alert Cooldown (seconds)</label>
+        <input type="number" id="alert_cooldown" name="alert_cooldown" min="0" max="86400" step="1" required>
+        <p class="muted" style="font-size:12px; margin-top:4px">Minimum time between repeated alerts for the same metric.</p>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Save monitoring settings</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="panel mt-16">
+  <div class="panel-head"><h3>About health scoring</h3></div>
+  <p class="muted" style="max-width: 800px">
+    The system health score is computed from current CPU, RAM and disk usage
+    relative to their configured warning thresholds. A metric at or below half
+    its threshold adds no penalty; usage above that reduces the score toward
+    zero. The three penalties are averaged and subtracted from 100.
+    Status levels: <strong>90–100</strong> Excellent, <strong>75–89</strong> Good,
+    <strong>50–74</strong> Warning, <strong>0–49</strong> Critical.
+  </p>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/settings.js') }}"></script>
+{% endblock %}

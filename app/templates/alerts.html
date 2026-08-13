@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Alerts - System Monitor{% endblock %}
+{% block page_title %}Alerts{% endblock %}
+{% block content %}
+
+<div class="toolbar">
+  <select id="severity-filter">
+    <option value="">All severities</option>
+    <option value="INFO">INFO</option>
+    <option value="WARNING">WARNING</option>
+    <option value="CRITICAL">CRITICAL</option>
+  </select>
+  <select id="status-filter">
+    <option value="">All statuses</option>
+    <option value="open">Open</option>
+    <option value="acknowledged">Acknowledged</option>
+  </select>
+  <button class="btn btn-sm" id="btn-refresh">↻ Refresh</button>
+  <div class="spacer"></div>
+  <span class="last-updated" id="alerts-meta">Loading…</span>
+</div>
+
+<div class="panel">
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Time</th>
+          <th>Metric</th>
+          <th>Value</th>
+          <th>Threshold</th>
+          <th>Severity</th>
+          <th>Message</th>
+          <th>Status</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="alerts-body">
+        <tr><td colspan="8" class="placeholder-row">Loading…</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/alerts.js') }}"></script>
+{% endblock %}

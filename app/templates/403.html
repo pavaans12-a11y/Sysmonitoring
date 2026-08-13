@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}403 - Forbidden{% endblock %}
+{% block page_title %}Forbidden{% endblock %}
+{% block content %}
+<div class="error-page">
+  <div class="code">403</div>
+  <h2>Access denied</h2>
+  <p>You do not have permission to view this resource.</p>
+  <a href="{{ url_for('dashboard.dashboard') }}" class="btn btn-primary">Back to dashboard</a>
+</div>
+{% endblock %}

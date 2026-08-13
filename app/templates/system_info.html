@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}System Info - System Monitor{% endblock %}
+{% block page_title %}System Information{% endblock %}
+{% block content %}
+
+<div class="toolbar">
+  <span class="last-updated" id="info-last-updated">Last updated: —</span>
+  <div class="spacer"></div>
+  <button class="btn btn-sm" id="btn-refresh">↻ Refresh</button>
+</div>
+
+<div class="panel mb-16">
+  <div class="panel-head"><h3>Host Overview</h3></div>
+  <div class="info-list" id="overview-list"><div class="placeholder-row">Loading…</div></div>
+</div>
+
+<div class="grid grid-2">
+  <div class="panel">
+    <div class="panel-head"><h3>CPU</h3></div>
+    <div class="info-list" id="cpu-list"><div class="placeholder-row">Loading…</div></div>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><h3>Memory</h3></div>
+    <div class="info-list" id="mem-list"><div class="placeholder-row">Loading…</div></div>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><h3>Disk</h3></div>
+    <div class="info-list" id="disk-list"><div class="placeholder-row">Loading…</div></div>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><h3>Network</h3></div>
+    <div class="info-list" id="net-list"><div class="placeholder-row">Loading…</div></div>
+  </div>
+</div>
+
+<div class="panel mt-16">
+  <div class="panel-head"><h3>Network Interfaces</h3></div>
+  <div class="table-wrap" id="net-interfaces"><div class="placeholder-row">Loading…</div></div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/system_info.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - System Monitor{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block content %}
+
+<div class="toolbar">
+  <div id="health-banner" class="health-badge badge-green">Health: —</div>
+  <div class="spacer"></div>
+  <span id="last-updated" class="last-updated">Last updated: —</span>
+  <button class="btn btn-sm" id="btn-refresh">↻ Refresh now</button>
+</div>
+
+<!-- Metric cards -->
+<div class="cards">
+  <div class="card metric-card">
+    <h3>CPU Usage</h3>
+    <div class="value" id="kpi-cpu">—</div>
+    <div class="gauge"><div id="gauge-cpu" style="width:0%"></div></div>
+    <div class="gauge-label"><span id="cpu-cores">— cores</span><span id="cpu-freq">— MHz</span></div>
+  </div>
+
+  <div class="card metric-card">
+    <h3>Memory (RAM)</h3>
+    <div class="value" id="kpi-ram">—</div>
+    <div class="gauge"><div id="gauge-ram" style="width:0%"></div></div>
+    <div class="gauge-label"><span id="ram-used">—</span><span id="ram-total">—</span></div>
+  </div>
+
+  <div class="card metric-card">
+    <h3>Disk Usage</h3>
+    <div class="value" id="kpi-disk">—</div>
+    <div class="gauge"><div id="gauge-disk" style="width:0%"></div></div>
+    <div class="gauge-label"><span id="disk-free">— free</span><span id="disk-total">—</span></div>
+  </div>
+
+  <div class="card metric-card">
+    <h3>Network Activity</h3>
+    <div class="value" id="kpi-net">—</div>
+    <div class="kpi-sub"><span>↓ <span id="net-down">—</span></span><span>↑ <span id="net-up">—</span></span></div>
+    <div class="kpi-sub"><span id="net-total">—</span><span id="uptime">uptime —</span></div>
+  </div>
+</div>
+
+<!-- Charts -->
+<div class="grid grid-2">
+  <div class="panel">
+    <div class="panel-head">
+      <h3>CPU Usage History</h3>
+    </div>
+    <div class="chart-box"><canvas id="chart-cpu"></canvas></div>
+  </div>
+  <div class="panel">
+    <div class="panel-head">
+      <h3>RAM Usage History</h3>
+    </div>
+    <div class="chart-box"><canvas id="chart-ram"></canvas></div>
+  </div>
+  <div class="panel">
+    <div class="panel-head">
+      <h3>Disk Usage History</h3>
+    </div>
+    <div class="chart-box"><canvas id="chart-disk"></canvas></div>
+  </div>
+  <div class="panel">
+    <div class="panel-head">
+      <h3>Network Activity (bytes/s)</h3>
+    </div>
+    <div class="chart-box"><canvas id="chart-net"></canvas></div>
+  </div>
+</div>
+
+<!-- Alerts + recent logs -->
+<div class="grid grid-2">
+  <div class="panel">
+    <div class="panel-head">
+      <h3>Recent Alerts</h3>
+      <a href="{{ url_for('dashboard.alerts') }}" class="btn btn-sm">View all</a>
+    </div>
+    <div id="recent-alerts" class="table-wrap"><div class="placeholder-row">Loading…</div></div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <h3>Recent Logs</h3>
+      <a href="{{ url_for('dashboard.logs') }}" class="btn btn-sm">View all</a>
+    </div>
+    <div id="recent-logs" class="table-wrap"><div class="placeholder-row">Loading…</div></div>
+  </div>
+</div>
+
+<div class="panel mt-16">
+  <div class="panel-head">
+    <h3>System Health</h3>
+    <span class="last-updated">Based on current usage vs. configured thresholds</span>
+  </div>
+  <div class="health-ring">
+    <div>
+      <div class="health-number" id="health-score">—</div>
+      <div class="health-sub">out of 100</div>
+    </div>
+    <div>
+      <div class="health-status" id="health-status">—</div>
+      <div class="health-sub">Status</div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

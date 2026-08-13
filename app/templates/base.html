@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}System Monitor{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  {% if session.get('user_id') %}
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-icon">📊</span>
+        <div>
+          <h1>SysMonitor</h1>
+          <p>System Monitoring &amp; Logging</p>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="{{ url_for('dashboard.dashboard') }}" class="{{ 'active' if request.endpoint == 'dashboard.dashboard' }}">
+          <span>🖥️</span> Dashboard
+        </a>
+        <a href="{{ url_for('dashboard.system_info') }}" class="{{ 'active' if request.endpoint == 'dashboard.system_info' }}">
+          <span>💻</span> System Info
+        </a>
+        <a href="{{ url_for('dashboard.processes') }}" class="{{ 'active' if request.endpoint == 'dashboard.processes' }}">
+          <span>⚙️</span> Processes
+        </a>
+        <a href="{{ url_for('dashboard.metrics') }}" class="{{ 'active' if request.endpoint == 'dashboard.metrics' }}">
+          <span>📈</span> Metrics History
+        </a>
+        <a href="{{ url_for('dashboard.alerts') }}" class="{{ 'active' if request.endpoint == 'dashboard.alerts' }}">
+          <span>🔔</span> Alerts
+        </a>
+        <a href="{{ url_for('dashboard.logs') }}" class="{{ 'active' if request.endpoint == 'dashboard.logs' }}">
+          <span>📜</span> Logs
+        </a>
+        <a href="{{ url_for('dashboard.settings') }}" class="{{ 'active' if request.endpoint == 'dashboard.settings' }}">
+          <span>⚙️</span> Settings
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <span class="avatar">{{ session.get('username', '?')[:1].upper() }}</span>
+          <span>{{ session.get('username') }}</span>
+        </div>
+        <a href="{{ url_for('auth.logout') }}" class="logout">Log out</a>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="page-title">{% block page_title %}{% endblock %}</div>
+        <div class="topbar-right">
+          <span id="topbar-clock"></span>
+        </div>
+      </header>
+      <div class="content">
+        {% block content %}{% endblock %}
+      </div>
+    </main>
+  </div>
+  {% else %}
+    {% block auth_content %}{% endblock %}
+  {% endif %}
+
+  <script src="{{ url_for('static', filename='vendor/chart.umd.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/common.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
